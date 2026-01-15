@@ -1,17 +1,11 @@
 include:
+  - path: ./postgres/docker-compose.yml
+    env_file: ./postgres/.env
+  
   - path: ./frontend/docker-compose.yml
 
 services:
   postgres:
-    build: ./postgres
-    container_name: tech_postgres
-    restart: always
-    env_file:
-      - ./postgres/.env
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
     networks:
       - docker_compose
 
