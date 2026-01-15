@@ -1,0 +1,21 @@
+# /frontend/docker-compose.yml
+services:
+  frontend:
+    build: .
+    container_name: react-frontend
+    ports:
+      # Porta do PC : Porta do Container (Vite usa 5173)
+      - "5173:5173"
+    volumes:
+      # 1. BIND MOUNT: Espelha sua pasta local para dentro do container
+      - .:/app
+      
+      # 2. O TRUQUE DO NODE_MODULES (Volume Anônimo)
+      # Isso diz ao Docker: "Não substitua a pasta node_modules do container
+      # pela pasta node_modules do meu PC (que pode estar vazia ou ser Windows)".
+      # Use a que foi criada no 'npm install' do Dockerfile.
+      # - /app/node_modules
+    environment:
+      # Necessário para o Hot-Reload funcionar bem em alguns sistemas (WSL/Windows)
+      - CHOKIDAR_USEPOLLING=true
+
